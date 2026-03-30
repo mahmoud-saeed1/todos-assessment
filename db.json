@@ -1,0 +1,229 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Set up feature flags for beta checkout",
+      "description": "Need a simple flag flow so product can turn beta checkout on and off with zero redeploy",
+      "column": "in_progress",
+      "order": 1000
+    },
+    {
+      "id": "2",
+      "title": "Write migration plan for postgres 16",
+      "description": "Draft the upgrade steps and rollback plan becuase we can not risk prod outage",
+      "column": "backlog",
+      "order": 1000
+    },
+    {
+      "id": "3",
+      "title": "Split auth module into smaller services",
+      "description": "Current auth code is huge and hard to debug so break it into clear domain pieces",
+      "column": "backlog",
+      "order": 2000
+    },
+    {
+      "id": "4",
+      "title": "Add retry logic for payment webhooks",
+      "description": "Some webhook calls fail on first try so we need safe retries and better logs",
+      "column": "backlog",
+      "order": 3000
+    },
+    {
+      "id": "5",
+      "title": "Create smoke test for signup flow",
+      "description": "Cover signup login and forgot password path with one fast smoke test",
+      "column": "backlog",
+      "order": 4000
+    },
+    {
+      "id": "6",
+      "title": "Refactor notifcation center api",
+      "description": "The notifcation endpoints are messy and naming is all over the place",
+      "column": "backlog",
+      "order": 5000
+    },
+    {
+      "id": "7",
+      "title": "Fix timezone bug in weekly report",
+      "description": "Users in GMT plus 3 get wrong report date and support keeps getting pinged",
+      "column": "backlog",
+      "order": 6000
+    },
+    {
+      "id": "8",
+      "title": "Draft api deprecation note for mobile",
+      "description": "Need a clear handoff doc for mobile team before old endpoints are removed",
+      "column": "backlog",
+      "order": 9000
+    },
+    {
+      "id": "9",
+      "title": "Ship kanban drag and drop polish",
+      "description": "Make movement instant and clear so users trust that task reorder really happened",
+      "column": "backlog",
+      "order": 10000
+    },
+    {
+      "id": "10",
+      "title": "Add cache busting on avatar upload",
+      "description": "After upload many users still see old photo due to stale cache",
+      "column": "in_progress",
+      "order": 2000
+    },
+    {
+      "id": "11",
+      "title": "Investigate worker memory leak",
+      "description": "Ram use keeps climbing after long queue runs so inspect heap and long lived refs",
+      "column": "in_progress",
+      "order": 3000
+    },
+    {
+      "id": "12",
+      "title": "Improve ci pipeline speed",
+      "description": "Target is under 8 mins by parallelizing checks and trimming heavy setup steps",
+      "column": "in_progress",
+      "order": 4000
+    },
+    {
+      "id": "13",
+      "title": "Harden rbac checks in admin pages",
+      "description": "Some hidden buttons are still reachable by direct route so lock it down",
+      "column": "in_progress",
+      "order": 5000
+    },
+    {
+      "id": "14",
+      "title": "Add optimistic update for comments",
+      "description": "Comment create should feel instant then rollback cleanly if api fails",
+      "column": "in_progress",
+      "order": 6000
+    },
+    {
+      "id": "15",
+      "title": "Patch flaky e2e cart merge test",
+      "description": "Test fails random on ci only maybe race condtion on session restore",
+      "column": "in_progress",
+      "order": 7000
+    },
+    {
+      "id": "16",
+      "title": "Prepare release notes sprint 18",
+      "description": "Collect shipped items known bugs and upgrade notes in plain langauge",
+      "column": "in_progress",
+      "order": 8000
+    },
+    {
+      "id": "17",
+      "title": "Rewrite onboarding email copy",
+      "description": "Tone is too robotic now so make it warmer and easier to scan",
+      "column": "review",
+      "order": 1000
+    },
+    {
+      "id": "18",
+      "title": "Update dashboard skeleton states",
+      "description": "Need consistent loading placeholders for table cards and modal content",
+      "column": "review",
+      "order": 2000
+    },
+    {
+      "id": "19",
+      "title": "Add audit log for role changes",
+      "description": "Store who changed what and when so security team can trace edits",
+      "column": "review",
+      "order": 3000
+    },
+    {
+      "id": "20",
+      "title": "Clean up old env var names",
+      "description": "Old vars still work but naming is confusing and docs are out of date",
+      "column": "review",
+      "order": 4000
+    },
+    {
+      "id": "21",
+      "title": "Improve search rank in ticket list",
+      "description": "Exact id and title hits should be first result not buried in noisy matches",
+      "column": "review",
+      "order": 5000
+    },
+    {
+      "id": "22",
+      "title": "Move payment docs to new handbook",
+      "description": "Current links are broken in 2 places and devs keep asking same setup questions",
+      "column": "review",
+      "order": 6000
+    },
+    {
+      "id": "23",
+      "title": "Fix typo in error mesage mapper",
+      "description": "One user facing error text has wrong spelling and looks unproffesional",
+      "column": "review",
+      "order": 7000
+    },
+    {
+      "id": "24",
+      "title": "Move auth tokens to secure cookies",
+      "description": "Token storage moved from local store to safer cookie strategy",
+      "column": "done",
+      "order": 1000
+    },
+    {
+      "id": "25",
+      "title": "Add dark mode in settings area",
+      "description": "Theme switch now works and user choice persists after refresh",
+      "column": "done",
+      "order": 2000
+    },
+    {
+      "id": "26",
+      "title": "Create reusable pagination hook",
+      "description": "Unified paging logic removed duplicate code in 3 views",
+      "column": "done",
+      "order": 3000
+    },
+    {
+      "id": "27",
+      "title": "Set up sentry error tracking",
+      "description": "Runtime errors now captured with env tags and release version",
+      "column": "done",
+      "order": 4000
+    },
+    {
+      "id": "28",
+      "title": "Add db seed command for local dev",
+      "description": "New joiners can bootstrap local data fast without manual json edits",
+      "column": "done",
+      "order": 5000
+    },
+    {
+      "id": "29",
+      "title": "Ship profile photo cropper",
+      "description": "Users can crop before upload and final image keeps right ratio",
+      "column": "done",
+      "order": 6000
+    },
+    {
+      "id": "30",
+      "title": "Document local setup for new joiners",
+      "description": "Wrote a short start guide so first run is less painfull",
+      "column": "done",
+      "order": 7000
+    },
+    {
+      "title": "hello",
+      "description": "hellohellohellohellohellohello",
+      "column": "backlog",
+      "order": 7000,
+      "id": "ypiviBeZhBY"
+    },
+    {
+      "title": "hellohellohellohellohellohellohellohellohellohellohellohello",
+      "description": "hellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohellohello",
+      "column": "backlog",
+      "order": 8000,
+      "id": "nxhaPIhvaEY"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
