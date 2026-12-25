@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-This starts the app on `http://localhost:3000` and a json-server API on `http://localhost:4000`. To use your own API, set `NEXT_PUBLIC_TASKS_API_BASE_URL`.
+This starts the app on `http://localhost:3000` and a json-server API on `http://localhost:4000`. To use your own API, set `NEXT_PUBLIC_TASKS_API_BASE_URL`. A production build ignores a `localhost` address and uses the demo API.
 
 ```bash
 npm test
