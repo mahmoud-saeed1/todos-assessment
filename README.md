@@ -1,78 +1,49 @@
-# Todo kanban board
+# Kanban Board
 
-Simple task board app with next js 16
+A task board with drag and drop, search and infinite scroll, built with Next.js 16 and TypeScript.
 
-## Main features
+**[Open the live demo](https://mahmoud-todos-assessment.vercel.app)**. It needs no account: your changes are saved in your browser.
 
-- four columns backlog in progress review done
-- create task
-- edit task
-- delete task
-- view task info
-- drag task between columns
-- search task by title or details
-- load more tasks in each column
+![Kanban board with Backlog and In Progress columns](docs/screenshot.webp)
 
-## Tech stack
+## What it does
 
-- next js app router
-- react
-- material ui
-- react query
-- zustand
-- react hook form
-- zod
-- axios
-- json server
+- Four columns: Backlog, In Progress, Review and Done.
+- Create, edit, view and delete tasks, with form validation.
+- Drag a task inside its column or to another one. The card moves at once, and goes back if the request fails.
+- Search titles and details. The search waits 300 ms after you stop typing.
+- Each column loads six tasks at a time as you scroll.
 
-## Folder map
+## How it is built
 
-- app for routes and ui
-- app \_components kanban for board ui parts
-- app \_hooks for hooks
-- handlers for helpers
-- services for api calls
-- stores for app state
-- interfaces for interfaces
-- types for shared types
+| Part | Where | Why |
+|---|---|---|
+| API calls | `services/tasks.service.ts` | Components never call the API directly |
+| Server state | `app/_hooks` with TanStack Query | One cached, paginated query for each column |
+| Moving a task | `app/_hooks/useMoveTask.ts` | Optimistic update with rollback |
+| Drop position | `insertTaskAt` in `handlers/task.handlers.ts` | Pure function, covered by tests |
+| Demo API | `lib/demoApi.ts` | Answers like json-server, but stores tasks in the browser |
 
-## Run local project
+Also used: Material UI, Zustand, React Hook Form and Zod.
 
-### install packages
+## Run it
 
-`npm install`
+```bash
+npm install
+npm run dev
+```
 
-### start app and api
+This starts the app on `http://localhost:3000` and a json-server API on `http://localhost:4000`. To use your own API, set `NEXT_PUBLIC_TASKS_API_BASE_URL`.
 
-`npm run dev`
+```bash
+npm test
+npm run typecheck
+npm run lint
+```
 
-app url `http://localhost:3000`
-api url `http://localhost:4000`
+## Limits
 
-### start only api
-
-`npm run mock-api`
-
-api endpoint `http://localhost:4000/tasks`
-
-### start only app
-
-`npm run dev:app`
-
-## Env key
-
-set this key in env file
-
-`NEXT_PUBLIC_TASKS_API_BASE_URL=http://localhost:4000`
-
-## Scripts
-
-- `npm run dev`
-- `npm run dev:app`
-- `npm run dev:api`
-- `npm run build`
-- `npm run start`
-- `npm run start:with-mock`
-- `npm run lint`
-- `npm run typecheck`
-- `npm run mock-api`
+- There is no login and no real database.
+- Dragging uses the browser's own drag and drop, so there is no keyboard alternative yet.
+- Reordering a column sends one request for each task whose order changed.
+- While a search is active, a dropped card takes its position from the visible results, not the full column.

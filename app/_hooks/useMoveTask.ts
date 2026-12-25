@@ -8,6 +8,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { buildUserFriendlyError } from "@/handlers/error.handlers";
+import { insertTaskAt, redistributePages } from "@/handlers/task.handlers";
 import type { ITask, ITaskPageResponse } from "@/interfaces/task.interface";
 import { tasksService } from "@/services/tasks.service";
 import { useBoardStore } from "@/stores/board.store";
@@ -62,47 +63,11 @@ function matchesSearch(task: ITask, searchTerm: string): boolean {
   );
 }
 
-function clampIndex(index: number, maxLength: number): number {
-  if (!Number.isFinite(index)) {
-    return maxLength;
-  }
-
-  const normalizedIndex = Math.trunc(index);
-  return Math.max(0, Math.min(maxLength, normalizedIndex));
-}
-
 function rebuildLoadedPages(
   data: TColumnQueryData,
   nextItems: ITask[],
 ): TColumnQueryData {
-  let cursor = 0;
-
-  const nextPages = data.pages.map((page) => {
-    const visibleItemsCount = page.items.length;
-    const pageItems = nextItems.slice(cursor, cursor + visibleItemsCount);
-    cursor += visibleItemsCount;
-
-    return {
-      ...page,
-      items: pageItems,
-    };
-  });
-
-  const visibleItemsBefore = data.pages.reduce(
-    (total, page) => total + page.items.length,
-    0,
-  );
-  const totalCountBefore = data.pages[0]?.totalCount ?? visibleItemsBefore;
-  const totalCountDelta = nextItems.length - visibleItemsBefore;
-  const nextTotalCount = Math.max(0, totalCountBefore + totalCountDelta);
-
-  return {
-    ...data,
-    pages: nextPages.map((page) => ({
-      ...page,
-      totalCount: nextTotalCount,
-    })),
-  };
+  return { ...data, pages: redistributePages(data.pages, nextItems) };
 }
 
 /*~~~~~~~~$ Hook $~~~~~~~~*/
@@ -175,23 +140,11 @@ export function useMoveTask() {
             return;
           }
 
-          const tasksWithoutMoved = flatItems.filter(
-            (task) => task.id !== variables.taskId,
-          );
-          const insertionIndex = clampIndex(
-            variables.targetIndex,
-            tasksWithoutMoved.length,
-          );
-
-          const reorderedTasks = [
-            ...tasksWithoutMoved.slice(0, insertionIndex),
-            movedTask,
-            ...tasksWithoutMoved.slice(insertionIndex),
-          ];
-
           queryClient.setQueryData(
             queryKey,
-            rebuildLoadedPages(data, reorderedTasks),
+            rebuildLoadedPages(data,
+              insertTaskAt(flatItems, movedTask, variables.targetIndex),
+            ),
           );
 
           return;
@@ -225,20 +178,15 @@ export function useMoveTask() {
             return;
           }
 
-          const insertionIndex = clampIndex(
-            variables.targetIndex,
-            targetItemsWithoutMoved.length,
-          );
-
-          const targetItems = [
-            ...targetItemsWithoutMoved.slice(0, insertionIndex),
-            movedTask,
-            ...targetItemsWithoutMoved.slice(insertionIndex),
-          ];
-
           queryClient.setQueryData(
             queryKey,
-            rebuildLoadedPages(data, targetItems),
+            rebuildLoadedPages(data,
+              insertTaskAt(
+                targetItemsWithoutMoved,
+                movedTask,
+                variables.targetIndex,
+              ),
+            ),
           );
         }
       });

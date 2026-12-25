@@ -1,10 +1,17 @@
 import axios from "axios";
 import type { IApiError } from "@/interfaces/error.interface";
+import { demoAdapter } from "@/lib/demoApi";
+
+/*~~~~~~~~$ API Target $~~~~~~~~*/
+// An explicit URL always wins. Without one, development talks to the local
+// json-server, and a deployed build uses the in-browser demo API.
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_TASKS_API_BASE_URL ??
+  (process.env.NODE_ENV === "development" ? "http://localhost:4000" : null);
 
 /*~~~~~~~~$ Axios Singleton $~~~~~~~~*/
 export const apiClient = axios.create({
-  baseURL:
-    process.env.NEXT_PUBLIC_TASKS_API_BASE_URL ?? "http://localhost:4000",
+  ...(API_BASE_URL ? { baseURL: API_BASE_URL } : { adapter: demoAdapter }),
   timeout: 10_000,
   headers: {
     "Content-Type": "application/json",
